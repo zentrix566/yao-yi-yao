@@ -1,0 +1,370 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+#app {
+    width: 100%;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientShift 3s ease infinite;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #a0a0b0;
+    font-size: 1.1rem;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 上传区域 */
+.upload-section {
+    margin-bottom: 30px;
+}
+
+.upload-area {
+    border: 3px dashed #48dbfb;
+    border-radius: 20px;
+    padding: 60px 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(72, 219, 251, 0.05);
+}
+
+.upload-area:hover {
+    border-color: #feca57;
+    background: rgba(254, 202, 87, 0.1);
+    transform: scale(1.02);
+}
+
+.upload-area.dragover {
+    border-color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.15);
+}
+
+.upload-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.upload-area p {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+.hint {
+    color: #808090;
+    font-size: 0.9rem !important;
+}
+
+/* 加载动画 */
+.loading {
+    text-align: center;
+    padding: 60px 40px;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(72, 219, 251, 0.2);
+    border-top-color: #48dbfb;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading p {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+/* 预览舞台 */
+.preview-section {
+    text-align: center;
+}
+
+.stage {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    height: 600px;
+    margin: 0 auto 30px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #2d1b69 0%, #11998e 50%, #38ef7d 100%);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* 魔性背景光效 */
+.stage-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation: bgPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+}
+
+.light-spot {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.6;
+}
+
+.light-1 {
+    width: 200px;
+    height: 200px;
+    background: #ff6b6b;
+    top: -50px;
+    left: -50px;
+    animation: floatLight1 2s ease-in-out infinite;
+}
+
+.light-2 {
+    width: 250px;
+    height: 250px;
+    background: #48dbfb;
+    bottom: -80px;
+    right: -80px;
+    animation: floatLight2 2s ease-in-out infinite;
+}
+
+@keyframes floatLight1 {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(30px, 20px); }
+    50% { transform: translate(50px, 0); }
+    75% { transform: translate(20px, -20px); }
+}
+
+@keyframes floatLight2 {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-40px, -30px); }
+    50% { transform: translate(-60px, 10px); }
+    75% { transform: translate(-20px, 30px); }
+}
+
+/* 人物容器 - 核心摇摆动效 */
+.character-container {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 400px;
+    transform-origin: bottom center;
+    transition: transform 0.1s ease;
+}
+
+.character-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 30px rgba(0,0,0,0.4));
+}
+
+/* 摇起来的动画 - 魔性摇摆核心！ */
+.character-container.shaking {
+    animation: yaoYiYao 0.45s ease-in-out infinite;
+}
+
+@keyframes yaoYiYao {
+    0% {
+        transform: translateX(-50%) rotate(-8deg) translateY(0) scale(1);
+    }
+    25% {
+        transform: translateX(-48%) rotate(5deg) translateY(-10px) scale(1.02);
+    }
+    50% {
+        transform: translateX(-52%) rotate(-5deg) translateY(-5px) scale(0.98);
+    }
+    75% {
+        transform: translateX(-47%) rotate(8deg) translateY(-15px) scale(1.03);
+    }
+    100% {
+        transform: translateX(-50%) rotate(-8deg) translateY(0) scale(1);
+    }
+}
+
+/* 闪光效果 */
+.stage.flash::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: white;
+    animation: flash 0.2s ease-out;
+    pointer-events: none;
+}
+
+@keyframes flash {
+    0% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+/* 地震抖动效果 */
+.stage.shaking-stage {
+    animation: stageShake 0.15s ease-in-out infinite;
+}
+
+@keyframes stageShake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    25% { transform: translate(-3px, 2px) rotate(-0.5deg); }
+    50% { transform: translate(2px, -3px) rotate(0.5deg); }
+    75% { transform: translate(3px, 1px) rotate(-0.3deg); }
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.btn {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+    color: white;
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 107, 107, 0.6);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-primary.shaking {
+    background: linear-gradient(45deg, #00b894, #00cec9);
+    box-shadow: 0 8px 25px rgba(0, 184, 148, 0.4);
+    animation: btnPulse 0.5s ease-in-out infinite;
+}
+
+@keyframes btnPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* 强度调节 */
+.settings {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: #a0a0b0;
+}
+
+.settings input[type="range"] {
+    width: 200px;
+    cursor: pointer;
+}
+
+.progress-bar {
+    width: 100%;
+    max-width: 400px;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    margin: 20px auto 0;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #48dbfb, #ff6b6b);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    color: #606070;
+    font-size: 0.9rem;
+}
+
+/* 响应式 */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .stage {
+        height: 450px;
+    }
+
+    .btn {
+        padding: 12px 25px;
+        font-size: 1rem;
+    }
+
+    .upload-area {
+        padding: 40px 20px;
+    }
+}
